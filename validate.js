@@ -23,19 +23,20 @@ function checkName() {
 	return true;
   }
 
-function checkTicketNo() {
-  let num = (document.getElementById("ticknum").value).trim();
-  if (isNaN(num)) {
-    return false;
-  } else {
+  function checkNID() {
+	let nid = document.getElementById("nid").value.trim();
+  
+	if (nid.length !== 13 || isNaN(nid)) {
+	  return false;
+	}
+  
 	return true;
   }
-}
 
 function validateForm() {
 
 	if (!checkNID()) {
-	  alert("Invalid value for National ID!");
+	  alert("National ID must be 13 digits and numbers only!");
 	  document.getElementById("nid").focus();
 	  return false;
   
