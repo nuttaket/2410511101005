@@ -1,12 +1,11 @@
 function checkNID() {
-  let nid = (document.getElementById("nid").value).trim();
-  if (nid.length != 13) {
-    return false;
-  } else {
+	let nid = document.getElementById("nid").value.trim();
+	if (nid.length !== 13 || isNaN(nid)) {
+	  return false;
+	}
+  
 	return true;
   }
-}
-
 
 function checkName() {
 	let fname = document.getElementById("fname").value.trim();
@@ -23,10 +22,11 @@ function checkName() {
 	return true;
   }
 
-  function checkNID() {
-	let nid = document.getElementById("nid").value.trim();
   
-	if (nid.length !== 13 || isNaN(nid)) {
+  function checkTicketNo() {
+	let num = document.getElementById("ticknum").value.trim();
+
+	if (num === "" || isNaN(num) || num < 1 || num > 5) {
 	  return false;
 	}
   
@@ -46,7 +46,7 @@ function validateForm() {
 	  	return false;
   
 	} else if (!checkTicketNo()) {
-	  alert("Invalid value for No.of tickets!!");
+	  alert("Number of tickets must be between 1 and 5!");
 	  document.getElementById("ticknum").focus();
 	  return false;
   
