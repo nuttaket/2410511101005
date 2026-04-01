@@ -56,3 +56,7 @@ function validateForm() {
 	  return false;
 	}
   }
+
+  function resetForm() {
+	document.querySelector("form").reset();
+  }
